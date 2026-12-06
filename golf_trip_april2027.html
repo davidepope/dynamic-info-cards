@@ -1,765 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>April 2027 Golf Trip</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
-
-  :root {
-    --fairway: #EEF4E8;
-    --fairway-mid: #D8EAC8;
-    --rough: #7A9E5A;
-    --sand: #7A5C20;
-    --sand-light: #5C4010;
-    --sky: #2A6A9A;
-    --white: #F7FBF2;
-    --ink: #1A2A10;
-    --ink-mid: #2E4420;
-    --ink-light: #5A7040;
-    --flag-red: #8B2020;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--fairway);
-    color: var(--ink);
-    min-height: 100vh;
-  }
-
-  /* ── HEADER ── */
-  .hero {
-    background: #2D4A1E;
-    padding: 36px 32px 28px;
-    border-bottom: 1px solid rgba(122,92,32,0.3);
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    right: -60px; top: -60px;
-    width: 280px; height: 280px;
-    border-radius: 50%;
-    border: 40px solid rgba(61,100,41,0.4);
-  }
-  .hero-eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #C8A96E;
-    margin-bottom: 8px;
-  }
-  .hero h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 38px;
-    line-height: 1.1;
-    color: #F7F4EE;
-  }
-  .hero h1 em {
-    font-style: italic;
-    color: #C8A96E;
-  }
-  .hero-meta {
-    margin-top: 14px;
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .hero-pill {
-    font-size: 12px;
-    font-weight: 500;
-    color: #E8D5A8;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .hero-pill span { color: #F7F4EE; font-weight: 600; }
-
-  /* ── LAYOUT ── */
-  .content {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 20px 60px;
-  }
-
-  /* ── SECTION HEADERS ── */
-  .section {
-    margin-top: 36px;
-  }
-  .section-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--sand);
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(122,92,32,0.25);
-  }
-
-  /* ── ITINERARY CARDS ── */
-  .day-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .day-card {
-    background: rgba(255,255,255,0.6);
-    border-left: 3px solid var(--rough);
-    border-radius: 0 6px 6px 0;
-    padding: 14px 18px;
-    display: grid;
-    grid-template-columns: 100px 1fr;
-    gap: 0 20px;
-    transition: background 0.15s;
-  }
-  .day-card:hover { background: rgba(255,255,255,0.85); }
-  .day-card.highlight { border-left-color: var(--sand); }
-  .day-card.premium { border-left-color: var(--flag-red); }
-
-  .day-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--sand);
-    font-weight: 500;
-    padding-top: 2px;
-  }
-  .day-date {
-    font-size: 10px;
-    color: var(--ink-light);
-    margin-top: 2px;
-  }
-  .day-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
-  .day-detail {
-    font-size: 12px;
-    color: var(--ink-mid);
-    line-height: 1.5;
-  }
-  .day-tags {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 6px;
-  }
-  .tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    padding: 2px 7px;
-    border-radius: 20px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-  }
-  .tag-course { background: rgba(61,100,41,0.12); color: #2D4A1E; }
-  .tag-drive { background: rgba(42,106,154,0.12); color: var(--sky); }
-  .tag-lodge { background: rgba(122,92,32,0.12); color: var(--sand); }
-  .tag-optional { background: rgba(0,0,0,0.06); color: var(--ink-light); }
-  .tag-flight { background: rgba(139,32,32,0.1); color: var(--flag-red); }
-
-  /* ── COURSE BOOKING TABLE ── */
-  .booking-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
-  .booking-table th {
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--sand);
-    text-align: left;
-    padding: 8px 12px;
-    border-bottom: 1px solid rgba(122,92,32,0.2);
-    font-weight: 500;
-  }
-  .booking-table td {
-    padding: 9px 12px;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-    color: var(--ink-mid);
-    vertical-align: top;
-    line-height: 1.4;
-  }
-  .booking-table tr:hover td { background: rgba(255,255,255,0.5); }
-  .booking-table .date-cell {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--sand);
-    white-space: nowrap;
-  }
-  .booking-table .rate {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--sand-light);
-    white-space: nowrap;
-  }
-  .status-dot {
-    display: inline-block;
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    margin-right: 6px;
-    vertical-align: middle;
-  }
-  .status-pending { background: var(--sand); }
-  .status-confirm { background: #5aaa5a; }
-  .status-optional { background: var(--ink-light); }
-
-  /* ── DRIVES ── */
-  .drives-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 8px;
-  }
-  .drive-card {
-    background: rgba(42,106,154,0.07);
-    border: 1px solid rgba(42,106,154,0.2);
-    border-radius: 6px;
-    padding: 12px 14px;
-  }
-  .drive-from-to {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink);
-    line-height: 1.4;
-  }
-  .drive-time {
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    color: var(--sky);
-    font-weight: 500;
-    margin-top: 4px;
-  }
-
-  /* ── OPEN QUESTIONS ── */
-  .questions-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .questions-list li {
-    font-size: 12px;
-    color: var(--ink-mid);
-    padding: 10px 14px;
-    background: rgba(139,32,32,0.06);
-    border-left: 2px solid var(--flag-red);
-    border-radius: 0 4px 4px 0;
-    line-height: 1.5;
-  }
-  .questions-list li strong {
-    color: var(--ink);
-    display: block;
-    margin-bottom: 1px;
-  }
-
-  /* ── COURSE NOTES ── */
-  .notes-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-    align-items: start;
-  }
-  .notes-col {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .note-card {
-    background: rgba(255,255,255,0.6);
-    border-radius: 8px;
-    padding: 16px 18px;
-  }
-  .note-card.tbd {
-    background: rgba(185,64,64,0.08);
-    border: 1px solid rgba(185,64,64,0.2);
-  }
-  .note-card h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 18px;
-    color: var(--sand);
-    margin-bottom: 8px;
-  }
-  .note-card p, .note-card li {
-    font-size: 12px;
-    color: var(--ink-mid);
-    line-height: 1.6;
-  }
-  .note-card ul {
-    padding-left: 14px;
-    margin-top: 4px;
-  }
-  .note-card .rate-line {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--sand-light);
-    margin-top: 8px;
-  }
-
-  /* ── RULES ── */
-  .rules-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 8px;
-  }
-  .rule-item {
-    font-size: 12px;
-    color: var(--ink-mid);
-    padding: 10px 14px;
-    background: rgba(255,255,255,0.6);
-    border-radius: 6px;
-    line-height: 1.5;
-  }
-  .rule-item::before {
-    content: '→ ';
-    color: var(--sand);
-    font-weight: 600;
-  }
-
-  /* ── FOOTER ── */
-  .footer {
-    margin-top: 48px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(122,92,32,0.15);
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    color: var(--ink-light);
-    letter-spacing: 1.5px;
-    text-align: center;
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>April 2027 Golf Trip Dashboard</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --card: #ffffff;
+      --ink: #1f2933;
+      --muted: #667085;
+      --line: #d9d6cc;
+      --accent: #356859;
+      --accent2: #d7a84f;
+      --soft: #edf6f2;
+      --warn: #fff4dc;
+      --danger: #fdecec;
+      --ok: #edf7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    header {
+      padding: 20px 22px 14px;
+      background: linear-gradient(135deg, #25483f, #3f7768);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,.16);
+    }
+    header h1 { margin: 0 0 6px; font-size: 24px; }
+    header .sub { color: #e3eee9; font-size: 14px; }
+    main { padding: 18px; max-width: 1180px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.05);
+    }
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    h2 { margin: 0 0 10px; font-size: 18px; color: var(--accent); }
+    h3 { margin: 12px 0 6px; font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-top: 1px solid var(--line); padding: 8px; vertical-align: top; text-align: left; }
+    th { color: var(--muted); font-weight: 650; background: #faf9f5; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .pill.ok { background: var(--ok); color: #23633b; }
+    .pill.warn { background: var(--warn); color: #805900; }
+    .pill.info { background: var(--soft); color: var(--accent); }
+    .pill.danger { background: var(--danger); color: #9b2c2c; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+    ul { margin: 8px 0 0 20px; padding: 0; }
+    li { margin: 4px 0; }
+    .day {
+      border-left: 5px solid var(--accent);
+      padding: 10px 10px 10px 12px;
+      margin: 8px 0;
+      background: #fcfcfa;
+      border-radius: 10px;
+    }
+    .day strong { font-size: 15px; }
+    .flight-bar { background: #9b2c2c; color: white; padding: 6px 8px; border-radius: 5px; margin-top: 5px; font-size: 12px; }
+    .confirmed { color: #23633b; font-weight: 650; }
+    .money { white-space: nowrap; }
+    .footer-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-left: 4px solid var(--accent2);
+      background: #fffaf0;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    @media (max-width: 900px) {
+      .span-8, .span-6, .span-4 { grid-column: span 12; }
+      table { font-size: 12px; }
+      th, td { padding: 6px; }
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <h1>April 2027 Golf Trip Dashboard</h1>
+    <div class="sub">4 players · Sat Apr 10 – Fri Apr 16, 2027 · SJC ⇄ LAS · Working plan v2</div>
+  </header>
 
-<div class="hero">
-  <div class="hero-eyebrow">Golf Trip · Planning Document · <span id="last-updated"></span></div>
-  <h1>April 2027<br><em>Desert Southwest</em></h1>
-  <div class="hero-meta">
-    <div class="hero-pill">📅 Dates <span>Apr 10 – 16, 2027</span></div>
-    <div class="hero-pill">✈️ Flights <span>SJC ⇄ LAS</span></div>
-    <div class="hero-pill">⛳ Total Rounds <span>10 confirmed + 2 optional</span></div>
-    <div class="hero-pill">🌅 Sunrise <span>~6:10 AM</span></div>
-    <div class="hero-pill">🌇 Sunset <span>~7:10 PM</span></div>
-  </div>
-  <script>
-    document.getElementById('last-updated').textContent =
-      'Updated ' + new Date(document.lastModified).toLocaleString('en-US', {
-        month: 'short', day: 'numeric', year: 'numeric',
-        hour: 'numeric', minute: '2-digit', hour12: true
-      });
-  </script>
-</div>
+  <main>
+    <div class="grid">
+      <section class="card span-12">
+        <h2>Trip Overview</h2>
+        <table>
+          <tr><th>Trip dates</th><td>Sat Apr 10 – Fri Apr 16, 2027</td></tr>
+          <tr><th>Flights</th><td>Apr 10: WN2167 6:30AM–8:00AM or WN1806 8:20AM–9:50AM (SJC → LAS); return LAS → SJC Friday night</td></tr>
+          <tr><th>Group</th><td>4-some</td></tr>
+          <tr><th>Default tee times</th><td>Morning: 8:00–8:15a target. Afternoon/twilight: 1:30–2:00p target depending on course.</td></tr>
+          <tr><th>Main planning rule</th><td>Avoid driving to a new lodging location after 36 holes.</td></tr>
+        </table>
+      </section>
 
-<div class="content">
+      <section class="card span-8">
+        <h2>Daily Itinerary</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Golf</th>
+              <th>Drive / Logistics</th>
+              <th>Dinner / Lodging</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sat Apr 10</strong><div class="flight-bar">SJC &gt; LAS<br>WN2167 6:30AM–8:00AM<br>or WN1806 8:20AM–9:50AM</div></td>
+              <td>PM 18 at Paiute — target <strong>Snow Mountain</strong>, 1:30p–6:15p</td>
+              <td>LAS → Paiute area, approx. 35 min</td>
+              <td>Dinner 6:45–7:45p near Paiute/Summerlin. Stay near Paiute.</td>
+            </tr>
+            <tr>
+              <td><strong>Sun Apr 11</strong></td>
+              <td>AM 18 at Paiute — target <strong>The Wolf</strong>, 8:15a–12:45p</td>
+              <td>Paiute → Mesquite / Wolf Creek area, approx. 1h 30m after lunch/buffer</td>
+              <td>Arrive Mesquite ~3:00–3:30p. Dinner 6:00–7:00p. Stay Mesquite.</td>
+            </tr>
+            <tr>
+              <td><strong>Mon Apr 12</strong></td>
+              <td><strong>18 at Wolf Creek, 7:30a</strong><br><span class="pill danger">TBD: Cancel 18 @ Wolf Creek 1:30p</span></td>
+              <td>Wolf Creek → Sand Hollow, approx. 1h after AM round and lunch; Utah is 1 hour ahead of Nevada.</td>
+              <td>Arrive Sand Hollow mid-afternoon, subject to pace and check-in. Dinner 6–7p. Stay Sand Hollow.</td>
+            </tr>
+            <tr>
+              <td><strong>Tue Apr 13</strong></td>
+              <td>36 at Sand Hollow Championship (AM + PM).</td>
+              <td>No drive.</td>
+              <td>Dinner at/near Sand Hollow. Stay Sand Hollow.</td>
+            </tr>
+            <tr>
+              <td><strong>Wed Apr 14</strong></td>
+              <td><strong>TBD Jan 14, 2027:</strong> Book 18 @ Copper Rock ~10a or 18 @ Coral Canyon ~10a;<br>fallback: <span class="confirmed">✓ 18 @ Sand Hollow 8:04a</span></td>
+              <td>Local drive from Sand Hollow to Copper Rock (~10–15 min) or Coral Canyon (~15–20 min); return to Sand Hollow.</td>
+              <td>Dinner at/near Sand Hollow. Stay Sand Hollow.</td>
+            </tr>
+            <tr>
+              <td><strong>Thu Apr 15</strong></td>
+              <td><strong>36 at Black Desert</strong>: AM 18 booked in advance; PM replay desired if available.</td>
+              <td>Sand Hollow → Black Desert, approx. 20 min before morning tee time. Leave Sand Hollow around 7:20–7:30a for an 8:15a tee time.</td>
+              <td>Dinner at Black Desert / nearby. Stay Black Desert.</td>
+            </tr>
+            <tr>
+              <td><strong>Fri Apr 16</strong></td>
+              <td><strong>TBD Jan 16, 2027:</strong> Book 18 @ Copper Rock ~10a or 18 @ Coral Canyon ~10a;<br>fallback: <span class="confirmed">✓ 18 @ Black Desert 12:12p</span></td>
+              <td>Golf course → LAS, approx. 2–2.5h; Nevada is 1 hour behind Utah. A 12:12p fallback round requires a sufficiently late flight.</td>
+              <td>Early dinner near LAS airport if timing allows. Fly home.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-  <!-- ROUTE OVERVIEW -->
-  <div class="section">
-    <div class="section-label">Drive Route &nbsp;·&nbsp; <span style="font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--flag-red);">TBD: Arrange for minivan from Costco Travel</span></div>
-    <div style="font-size:13px; color:var(--ink-mid); line-height:1.8; padding:4px 0;">
-      Las Vegas / Paiute &nbsp;→&nbsp; Mesquite / Wolf Creek &nbsp;→&nbsp; Sand Hollow (3 nights) &nbsp;→&nbsp; Black Desert &nbsp;→&nbsp; Las Vegas
-    </div>
-  </div>
-
-  <!-- DAILY ITINERARY -->
-  <div class="section">
-    <div class="section-label">Daily Itinerary</div>
-
-    <!-- GROUP NOTES -->
-    <div style="background:rgba(255,255,255,0.6);border-radius:8px;padding:14px 18px;margin-bottom:14px;font-size:12px;color:var(--ink-mid);line-height:1.7;">
-      <strong style="color:var(--ink);font-size:13px;">Notes:</strong>
-      <ul style="margin-top:6px;padding-left:16px;">
-        <li>We are playing 18 on each of Sat / Sun and departure day Fri</li>
-        <li>We should not play 36 on each of Mon / Tue / Wed / Thu, so we could do either:
-          <ul style="margin-top:4px;padding-left:16px;">
-            <li><strong>Option 1:</strong> Mon 36 @ Wolf Creek &nbsp;·&nbsp; Tue 18 @ Sand Hollow &nbsp;·&nbsp; Wed 36 @ Sand Hollow + Coral Canyon &nbsp;·&nbsp; Thu 18 @ Black Desert</li>
-            <li><strong>Option 2:</strong> Mon 18 @ Wolf Creek &nbsp;·&nbsp; Tue 36 @ Sand Hollow &nbsp;·&nbsp; Wed 18 @ Coral Canyon &nbsp;·&nbsp; Thu 36 @ Black Desert</li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <div class="day-grid">
-
-      <div class="day-card highlight">
-        <div>
-          <div class="day-label">SAT</div>
-          <div class="day-date">Apr 10</div>
+      <section class="card span-4">
+        <h2>Lodging Pattern</h2>
+        <table>
+          <thead><tr><th>Night</th><th>Location</th></tr></thead>
+          <tbody>
+            <tr><td>Sat Apr 10</td><td>Las Vegas / Paiute area</td></tr>
+            <tr><td>Sun Apr 11</td><td>Mesquite / Wolf Creek area</td></tr>
+            <tr><td>Mon Apr 12</td><td>Sand Hollow</td></tr>
+            <tr><td>Tue Apr 13</td><td>Sand Hollow</td></tr>
+            <tr><td>Wed Apr 14</td><td>Sand Hollow</td></tr>
+            <tr><td>Thu Apr 15</td><td>Black Desert</td></tr>
+          </tbody>
+        </table>
+        <div class="footer-note">
+          Sand Hollow requires stay-and-play / minimum stay assumption. Black Desert assumed workable as one-night stay-and-play, but PM replay booking needs confirmation.
         </div>
-        <div>
-          <div class="day-title"><strong style="color:var(--flag-red);">TBD Dec 11, 2026:</strong> Book 18 @ Paiute Snow Mountain ~1:30p</div>
-          <div class="day-detail">Morning flight SJC → LAS. Candidate departures: #3535 6:15 AM → 7:45 AM, #2148 7:35 AM → 9:05 AM, #3184 9:00 AM → 10:30 AM, #3538 10:00 AM → 11:30 AM. Dinner near Paiute/Summerlin.</div>
-          <div class="day-tags">
-            <span class="tag tag-flight">SJC → LAS: 6:15 / 7:35 / 9:00 / 10:00 AM options</span>
-            <span class="tag tag-course">Snow Mountain · PM 18</span>
-            <span class="tag tag-lodge">Stay: Las Vegas / Paiute area</span>
-          </div>
-        </div>
-      </div>
+      </section>
 
-      <div class="day-card">
-        <div>
-          <div class="day-label">SUN</div>
-          <div class="day-date">Apr 11</div>
-        </div>
-        <div>
-          <div class="day-title"><strong style="color:var(--flag-red);">TBD Dec 12, 2026:</strong> Book 18 @ Paiute The Wolf ~8:15a</div>
-          <div class="day-detail">After golf and lunch, drive ~1h 30m to Mesquite. Dinner in Mesquite.</div>
-          <div class="day-tags">
-            <span class="tag tag-course">The Wolf · AM 18</span>
-            <span class="tag tag-drive">Drive: ~1h 30m</span>
-            <span class="tag tag-lodge">Stay: Mesquite / Wolf Creek area</span>
-          </div>
-        </div>
-      </div>
+      <section class="card span-12">
+        <h2>Tee Time Plan:</h2>
+        <p>18 on Sat / Sun (Paiute) · 18 on Mon (Wolf Creek) · 36 on Tue (Sand Hollow) · 18 on Wed (Copper Rock, hopefully) · 36 on Thu (Black Desert) · 18 on Fri (Copper Rock, hopefully)</p>
+      </section>
+      <section class="card span-12">
+        <h2>RESERVATION DETAILS</h2>
+        <table><thead><tr><th>Date</th><th>Round / Travel</th><th>Course / Carrier</th><th>Time / Action</th></tr></thead><tbody>
+          <tr><td>Sat Apr 10</td><td>Arrive LAS</td><td>Southwest</td><td>8:00AM (WN2167) or 9:50AM (WN1806)</td></tr>
+          <tr><td>Sat Apr 10</td><td>PM 18</td><td>Paiute – Snow Mountain</td><td>1:30p target</td></tr>
+          <tr><td>Sun Apr 11</td><td>AM 18</td><td>Paiute – The Wolf</td><td>8:15a target</td></tr>
+          <tr><td>Mon Apr 12</td><td>AM 18</td><td>Wolf Creek</td><td>7:30a</td></tr>
+          <tr><td>Mon Apr 12</td><td>PM 18</td><td>Wolf Creek</td><td>TBD: Cancel 1:30PM tee time</td></tr>
+          <tr><td>Tue Apr 13</td><td>AM + PM 36</td><td>Sand Hollow Championship</td><td>Exact times not supplied</td></tr>
+          <tr><td>Wed Apr 14</td><td>AM 18</td><td>Copper Rock</td><td>TBD: Jan 14, 2027: Book 18 @ Copper Rock or Coral Canyon ~10a</td></tr>
+          <tr><td>Thu Apr 15</td><td>AM + PM 36</td><td>Black Desert</td><td>Exact times not supplied</td></tr>
+          <tr><td>Fri Apr 16</td><td>AM 18</td><td>Copper Rock</td><td>TBD: Jan 16, 2027: Book 18 @ Copper Rock or Coral Canyon ~10a</td></tr>
+        </tbody></table>
+      </section>
+      <section class="card span-12">
+        <h2>Course Booking / Pricing Summary</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Location</th>
+              <th>Courses / Interest Ranking</th>
+              <th>Booking Window / Access</th>
+              <th>Working Rate Assumptions</th>
+              <th>Current Plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Paiute</strong></td>
+              <td>1. The Wolf<br>2. Snow Mountain<br>3. Sun Mountain</td>
+              <td>Assume public booking 120 days out via website; verify when window approaches.</td>
+              <td><span class="money">$279 AM</span> / <span class="money">$199 PM</span> — needs confirmation for Apr 2027.</td>
+              <td>Sat PM: Snow Mountain. Sun AM: The Wolf.</td>
+            </tr>
+            <tr>
+              <td><strong>Wolf Creek</strong></td>
+              <td>Wolf Creek only</td>
+              <td>Availability visible for Mon Apr 12, 2027. 48-hour cancellation noted.</td>
+              <td>Previously observed rates: $390 AM / $350 twilight; confirm rates for actual tee times.</td>
+              <td>18 at 7:30a; TBD: cancel 1:30p tee time (48-hour policy).</td>
+            </tr>
+            <tr>
+              <td><strong>Sand Hollow</strong></td>
+              <td>Championship Course only. No interest in Links.</td>
+              <td>Stay-and-play; assumed bookable now / up to 1 year out.</td>
+              <td>Working assumption: <span class="money">$240 AM</span> / <span class="money">$240 PM</span>; confirm package quote.</td>
+              <td>Tue 36; Wed 8:04a fallback only.</td>
+            </tr>
+            <tr>
+              <td><strong>Black Desert</strong></td>
+              <td>Black Desert Course only</td>
+              <td>Stay-and-play; assumed bookable now / up to 12 months out.</td>
+              <td>Working assumption: <span class="money">$325 AM</span>. Replay availability/rate needs pro-shop confirmation.</td>
+              <td>Thu 36; Fri 12:12p fallback only. Call pro shop about advance replay booking if needed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-      <div class="day-card premium">
-        <div>
-          <div class="day-label">MON</div>
-          <div class="day-date">Apr 12</div>
-        </div>
-        <div>
-          <div class="day-title">✅ 18 @ Wolf Creek 7:30a &nbsp;·&nbsp; ✅ 18 @ Wolf Creek 1:30p</div>
-          <div class="day-detail">2nd round cancellable 48 hrs ahead. <strong style="color:var(--flag-red);">TBD:</strong> Cancel 2nd round by Sat Apr 10 @ 1:30 PM. Drive ~1h to Sand Hollow after PM round.</div>
-          <div class="day-tags">
-            <span class="tag tag-course">Wolf Creek · 7:30 AM + 1:30 PM</span>
-            <span class="tag tag-drive">Drive: ~1h to Sand Hollow</span>
-            <span class="tag tag-lodge">Stay: Sand Hollow</span>
-            <span class="tag tag-optional">2nd round cancellable 48h</span>
-          </div>
-        </div>
-      </div>
+      <section class="card span-6">
+        <h2>Booking Action List</h2>
+        <table>
+          <thead><tr><th>When</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill warn">Now / when ready</span></td><td>Wolf Creek: TBD cancel Mon Apr 12 1:30p tee time; retain 7:30a.</td></tr>
+            <tr><td><span class="pill warn">Now / when ready</span></td><td>Sand Hollow stay-and-play: book lodging Mon–Wed nights and Championship Course Tue AM/PM and Wed 8:04a fallback.</td></tr>
+            <tr><td><span class="pill warn">Now / when ready</span></td><td>Black Desert stay-and-play: book Thu night plus Thu AM/PM rounds and Fri 12:12p fallback; ask about Thu PM replay booking if needed.</td></tr>
+            <tr><td><span class="pill info">Fri Dec 11, 2026</span></td><td>Paiute 120-day reminder for Sat Apr 10 PM Snow Mountain and Sun Apr 11 AM The Wolf.</td></tr>
+            <tr><td><span class="pill info">Jan 14, 2027</span></td><td>Book Wed Apr 14 Copper Rock or Coral Canyon ~10a.</td></tr><tr><td><span class="pill info">Jan 16, 2027</span></td><td>Book Fri Apr 16 Copper Rock or Coral Canyon ~10a.</td></tr>
+            <tr><td><span class="pill danger">Sat Apr 10, 2027</span></td><td>Wolf Creek: cancel 1:30p tee time by 1:30p PDT at latest (48-hour policy).</td></tr>
+          </tbody>
+        </table>
+      </section>
 
-      <div class="day-card highlight">
-        <div>
-          <div class="day-label">TUE</div>
-          <div class="day-date">Apr 13</div>
-        </div>
-        <div>
-          <div class="day-title">✅ 18 @ Sand Hollow 8:26a &nbsp;·&nbsp; ✅ 18 @ Sand Hollow 2:07p</div>
-          <div class="day-detail">No drive. Breakfast &amp; lunch near pro shop 7 AM–9 PM. Dinner: Touch of Tuscany · 8:00 PM (confirmed). Stafford to pro shop: 0.5 mile or shuttle.</div>
-          <div class="day-tags">
-            <span class="tag tag-course">Championship · 8:26 AM + 2:07 PM</span>
-            <span class="tag tag-optional">Dinner: Touch of Tuscany 8 PM ✓</span>
-            <span class="tag tag-lodge">Stay: Stafford @ Sand Hollow</span>
-          </div>
-        </div>
-      </div>
+      <section class="card span-6">
+        <h2>Drive Times</h2>
+        <table>
+          <thead><tr><th>Segment</th><th>Assumption</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>LAS ↔ Paiute</td><td>~35 min</td><td>Good fit for arrival-day golf.</td></tr>
+            <tr><td>Paiute → Mesquite / Wolf Creek</td><td>~1h 30m</td><td>Drive after Sunday AM round.</td></tr>
+            <tr><td>Wolf Creek → Sand Hollow</td><td>~1h</td><td>Drive after Monday AM 18; add 1 hour for Utah time zone.</td></tr>
+            <tr><td>Sand Hollow → Black Desert</td><td>~20 min</td><td>Short Thursday morning drive.</td></tr>
+            <tr><td>Black Desert / St. George → LAS</td><td>~2h</td><td>Friday after golf; subtract 1 hour for Nevada time zone; build flight buffer.</td></tr>
+          </tbody>
+        </table>
+      </section>
 
-      <div class="day-card highlight">
-        <div>
-          <div class="day-label">WED</div>
-          <div class="day-date">Apr 14</div>
-        </div>
-        <div>
-          <div class="day-title">✅ 18 @ Sand Hollow 8:04a &nbsp;·&nbsp; <strong style="color:var(--flag-red);">TBD Jan 14, 2027:</strong> Book 18 @ Coral Canyon ~10a or ~2:00p</div>
-          <div class="day-detail">Breakfast &amp; lunch near pro shop 7 AM–9 PM. Staying Stafford — room is excellent and Black Desert is only ~20 min away. Dinner <strong style="color:var(--flag-red);">TBD:</strong> Wood Ash Rye / Sakura / George's Corner / Pig's Ear / Lonny's BBQ (see Lodging Notes).</div>
-          <div class="day-tags">
-            <span class="tag tag-course">Championship · 8:04 AM</span>
-            <span class="tag tag-optional">PM: Copper Rock / Sky Mtn / Ledges?</span>
-            <span class="tag tag-lodge">Stay: Stafford @ Sand Hollow</span>
-          </div>
-        </div>
-      </div>
+      <section class="card span-6">
+        <h2>Wednesday / Friday Preferred Courses</h2>
+        <table>
+          <thead><tr><th>Course</th><th>Use Case</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Copper Rock</strong></td><td>Best serious add-on / modern championship feel.</td><td>Research booking window and April 2027 rate.</td></tr>
+            <tr><td><strong>Coral Canyon</strong></td><td>Alternative to Copper Rock; good value.</td><td>90-day booking window; verify rates.</td></tr>
+            
+          </tbody>
+        </table>
+      </section>
 
-      <div class="day-card premium">
-        <div>
-          <div class="day-label">THU</div>
-          <div class="day-date">Apr 15</div>
-        </div>
-        <div>
-          <div class="day-title">✅ 18 @ Black Desert 9:00a &nbsp;·&nbsp; ✅ 18 @ Black Desert replay</div>
-          <div class="day-detail">Replay booked same-day at pro shop on arrival. Check in to two queen studios (ground floor, near course) at 4 PM after golf. Dinner: Salt Steakhouse, 8:00 PM. Complimentary breakfast/lunch at Oasis or Club 73 within 2 hrs of golf.</div>
-          <div class="day-tags">
-            <span class="tag tag-course">Black Desert · 9:00 AM + replay</span>
-            <span class="tag tag-drive">Drive: ~20 min from Sand Hollow</span>
-            <span class="tag tag-lodge">Check-in 4 PM · 2 queen studios</span>
-            <span class="tag tag-optional">Dinner: Salt Steakhouse 8 PM</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="day-card">
-        <div>
-          <div class="day-label">FRI</div>
-          <div class="day-date">Apr 16</div>
-        </div>
-        <div>
-          <div class="day-title"><strong style="color:var(--flag-red);">TBD Jan 16, 2027:</strong> Book 18 @ Coral Canyon ~10:00a &nbsp;·&nbsp; Fallback ✅ 18 @ Black Desert 12:12p</div>
-          <div class="day-detail">Checkout 11 AM (before golf). If playing Black Desert: complimentary breakfast/lunch at Oasis or Club 73 within 2 hrs of golf; shower facilities near pro shop — use before drive to airport. Drive ~2h to LAS. Candidate return flights: 9:25 PM → arrives SJC 10:55 PM, or 10:25 PM → arrives SJC 11:55 PM.</div>
-          <div class="day-tags">
-            <span class="tag tag-course">Black Desert · 12:12 PM</span>
-            <span class="tag tag-drive">Drive: ~2h to LAS</span>
-            <span class="tag tag-flight">9:25 PM or 10:25 PM → SJC</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- LODGING -->
-  <div class="section">
-    <div class="section-label">Lodging Pattern</div>
-    <table class="booking-table">
-      <thead>
-        <tr>
-          <th>Night</th>
-          <th>Date</th>
-          <th>Area</th>
-          <th>Notes</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td class="date-cell">Sat</td><td class="date-cell">Apr 10</td><td><strong style="color:var(--flag-red);">TBD</strong> · Las Vegas / Paiute area</td><td>Stay near Paiute after PM round</td></tr>
-        <tr><td class="date-cell">Sun</td><td class="date-cell">Apr 11</td><td><strong style="color:var(--flag-red);">TBD</strong> · Mesquite / Wolf Creek</td><td>Drive after AM Paiute round</td></tr>
-        <tr><td class="date-cell">Mon</td><td class="date-cell">Apr 12</td><td>✅ Stafford · Sand Hollow</td><td>Arrive after Wolf Creek PM round</td></tr>
-        <tr><td class="date-cell">Tue</td><td class="date-cell">Apr 13</td><td>✅ Stafford · Sand Hollow</td><td>Stay-and-play night</td></tr>
-        <tr><td class="date-cell">Wed</td><td class="date-cell">Apr 14</td><td>✅ Stafford · Sand Hollow</td><td>Keep nice room; Black Desert only ~20 min</td></tr>
-        <tr><td class="date-cell">Thu</td><td class="date-cell">Apr 15</td><td>✅ 2 Queen Studio · Black Desert</td><td>Ground floor · near course · check-in 4 PM · checkout 11 AM Fri</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- RESERVATION DETAILS -->
-  <div class="section">
-    <div class="section-label">Reservation Details</div>
-    <table class="booking-table">
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Item</th>
-          <th>Details</th>
-          <th>Status / Notes</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="date-cell">Apr 10–16</td>
-          <td>Rental car</td>
-          <td>Minivan · Costco Travel</td>
-          <td><strong style="color:var(--flag-red);">TBD:</strong> Arrange rental minivan via Costco Travel</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Sat Apr 10</td>
-          <td>Outbound flight</td>
-          <td>WN SJC → LAS</td>
-          <td><strong style="color:var(--flag-red);">TBD:</strong> 90 min flight · arrive LAS 9:05a or 10:30a</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Sat Apr 10</td>
-          <td>PM 18</td>
-          <td>Paiute · Snow Mountain</td>
-          <td><strong style="color:var(--flag-red);">TBD Dec 11, 2026:</strong> Book 18 @ Paiute Snow Mountain ~1:30p</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Sun Apr 11</td>
-          <td>AM 18</td>
-          <td>Paiute · The Wolf</td>
-          <td><strong style="color:var(--flag-red);">TBD Dec 12, 2026:</strong> Book 18 @ Paiute The Wolf ~8:15a</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Mon Apr 12</td>
-          <td>AM 18</td>
-          <td>Wolf Creek</td>
-          <td>✅ 7:30 AM</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Mon Apr 12</td>
-          <td>PM 18</td>
-          <td>Wolf Creek</td>
-          <td>✅ 1:30 PM · cancel by 48h</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Tue Apr 13</td>
-          <td>AM 18</td>
-          <td>Sand Hollow · Championship</td>
-          <td>✅ 8:26 AM</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Tue Apr 13</td>
-          <td>PM 18</td>
-          <td>Sand Hollow · Championship</td>
-          <td>✅ 2:07 PM</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Wed Apr 14</td>
-          <td>AM 18</td>
-          <td>Sand Hollow · Championship</td>
-          <td>✅ 8:04 AM</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Wed Apr 14</td>
-          <td>PM 18</td>
-          <td>Coral Canyon</td>
-          <td><strong style="color:var(--flag-red);">TBD Jan 14, 2027:</strong> Book 18 @ Coral Canyon ~10a or ~2:00p</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Thu Apr 15</td>
-          <td>AM 18</td>
-          <td>Black Desert</td>
-          <td>✅ 9:00 AM</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Thu Apr 15</td>
-          <td>PM 18</td>
-          <td>Black Desert · Replay</td>
-          <td><span class="status-dot status-pending"></span>Book same-day at pro shop on arrival</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Fri Apr 16</td>
-          <td>AM 18</td>
-          <td>Coral Canyon / Black Desert</td>
-          <td><strong style="color:var(--flag-red);">TBD Jan 16, 2027:</strong> Book 18 @ Coral Canyon ~10:00a · Fallback ✅ 12:12p Black Desert</td>
-        </tr>
-        <tr>
-          <td class="date-cell">Fri Apr 16</td>
-          <td>Return flight</td>
-          <td>WN LAS → SJC</td>
-          <td><strong style="color:var(--flag-red);">TBD:</strong> 90 min flight · depart 5:20p, 7:35p, 9:25p, or 10:25p (last flight)</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- DRIVE TIMES -->
-  <div class="section">
-    <div class="section-label">Drive Times</div>
-    <div class="drives-grid">
-      <div class="drive-card">
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--ink-light);margin-bottom:4px;">SAT</div>
-        <div class="drive-from-to">LAS Airport → Paiute</div>
-        <div class="drive-time">~35 min</div>
-      </div>
-      <div class="drive-card">
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--ink-light);margin-bottom:4px;">SUN</div>
-        <div class="drive-from-to">Paiute → Mesquite / Wolf Creek</div>
-        <div class="drive-time">~1h 30m</div>
-      </div>
-      <div class="drive-card">
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--ink-light);margin-bottom:4px;">MON</div>
-        <div class="drive-from-to">Wolf Creek → Sand Hollow</div>
-        <div class="drive-time">~1h</div>
-      </div>
-      <div class="drive-card">
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--ink-light);margin-bottom:4px;">THU</div>
-        <div class="drive-from-to">Sand Hollow → Black Desert</div>
-        <div class="drive-time">~20 min</div>
-      </div>
-      <div class="drive-card">
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--ink-light);margin-bottom:4px;">WED (if Coral Canyon)</div>
-        <div class="drive-from-to">Sand Hollow → Coral Canyon</div>
-        <div class="drive-time">~15 min</div>
-      </div>
-      <div class="drive-card">
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--ink-light);margin-bottom:4px;">FRI (if Coral Canyon)</div>
-        <div class="drive-from-to">Black Desert → Coral Canyon</div>
-        <div class="drive-time">~25 min</div>
-      </div>
-      <div class="drive-card">
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--ink-light);margin-bottom:4px;">FRI</div>
-        <div class="drive-from-to">Black Desert / St. George → LAS</div>
-        <div class="drive-time">~2h</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- LODGING & COURSE NOTES -->
-  <div class="section">
-    <div class="section-label">Lodging &amp; Course Notes</div>
-    <div class="notes-grid">
-
-      <!-- COL 1: TBD HOTELS STACKED -->
-      <div class="notes-col">
-
-        <!-- SAT APR 10 -->
-        <div class="note-card tbd">
-          <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--flag-red);text-transform:uppercase;margin-bottom:6px;">⚠ Sat Apr 10 · 1 Night · BOOK TBD</div>
-          <h3 style="font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;color:var(--flag-red);">TBD Hotel @ Paiute Area</h3>
-          <p style="margin-top:4px;font-size:11px;color:var(--ink-light);">Suggested options (mid-tier, near Paiute):</p>
-          <ul style="margin-top:4px;">
-            <li>Hampton Inn Las Vegas/Summerlin — closest reliable mid-tier, free breakfast</li>
-            <li>La Quinta Inn &amp; Suites Las Vegas Summerlin — solid value, free breakfast</li>
-          </ul>
-          <p style="margin-top:8px;"><strong style="color:var(--sand);">Paiute Golf Resort</strong></p>
-          <ul style="margin-top:4px;">
-            <li>The Wolf — highest interest; most distinctive</li>
-            <li>Snow Mountain — target for Saturday PM</li>
-            <li>Sun Mountain — lower priority this trip</li>
-          </ul>
-          <p class="rate-line">AM ~$279 / PM ~$199 · Booking window: ~120 days out (verify)</p>
-        </div>
-
-        <!-- SUN APR 11 -->
-        <div class="note-card tbd">
-          <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--flag-red);text-transform:uppercase;margin-bottom:6px;">⚠ Sun Apr 11 · 1 Night · BOOK TBD</div>
-          <h3 style="font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;color:var(--flag-red);">TBD Hotel @ Mesquite</h3>
-          <p style="margin-top:4px;font-size:11px;color:var(--ink-light);">Suggested options (near Wolf Creek):</p>
-          <ul style="margin-top:4px;">
-            <li>Hampton Inn &amp; Suites by Hilton Mesquite — best mid-tier in Mesquite</li>
-            <li>Best Western Mesquite Inn — 2 miles from Wolf Creek, solid value</li>
-          </ul>
-          <p style="margin-top:8px;"><strong style="color:var(--sand);">Wolf Creek Golf Club</strong></p>
-          <p style="margin-top:4px;">Rounds likely exceed 5 hours — tee times set at 7:30 AM and 1:30 PM to accommodate. 2nd round cancellable 48 hrs ahead. TBD: Cancel 2nd round by Sat Apr 10 @ 1:30 PM if fatigue concern.</p>
-          <p class="rate-line">AM $390 · PM $390 · 48-hr cancellation</p>
-        </div>
-
-      </div>
-
-      <!-- COL 2: STAFFORD -->
-      <div class="note-card">
-        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--ink-light);text-transform:uppercase;margin-bottom:6px;">Mon Apr 12 – Wed Apr 14 · 3 Nights · ✓ Booked</div>
-        <h3 style="font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;color:var(--ink);">✅ Stafford @ Sand Hollow</h3>
-        <p style="margin-top:4px;font-size:11px;color:var(--ink-light);">½ deposit paid · remaining ½ due Mar 13, 2027 · full refund if cancelled by Mar 13</p>
-        <p style="margin-top:4px;font-size:11px;color:var(--ink-light);">Stay 'n Play Coordinator: Lesley Cook · 435-656-4653 ext. 205</p>
-        <p style="margin-top:8px;"><strong style="color:var(--sand);">Sand Hollow Resort · Championship Course</strong></p>
-        <ul style="margin-top:4px;">
-          <li>Tue Apr 13 · 8:26 AM tee · confirmed</li>
-          <li>Tue Apr 13 · 2:07 PM tee · confirmed</li>
-          <li>Wed Apr 14 · 8:04 AM tee · confirmed</li>
-          <li>Dinner Tue Apr 13: Touch of Tuscany · 8:00 PM · confirmed</li>
-          <li>Wed Apr 14 dinner: see restaurant options below</li>
+      <section class="card span-6">
+        <h2>Open Questions / Verify Later</h2>
+        <ul>
+          <li>Confirm Paiute Apr 2027 rates and exact 120-day public booking rule.</li>
+          <li>Confirm Sand Hollow stay-and-play package quote, Championship-only availability, and Tue PM tee time.</li>
+          <li>Confirm Black Desert Thu PM replay: day-of only vs. advance-bookable through pro shop.</li>
+          <li>Confirm exact Friday flight time, especially if retaining the 12:12p Black Desert fallback.</li>
+          <li>Confirm Wolf Creek 48-hour cancellation wording and whether each tee time has its own deadline.</li>
         </ul>
-        <p style="margin-top:8px;">Breakfast &amp; lunch available near pro shop 7 AM–9 PM. Stafford to pro shop: 0.5 mile or complimentary shuttle. Championship Course only — no Links.</p>
-        <p style="margin-top:8px;"><strong style="color:var(--sand);">Wed Apr 14 Dinner Options (from Lesley)</strong></p>
-        <ul style="margin-top:4px;">
-          <li>Wood Ash Rye · St. George · $$$$$</li>
-          <li>Sakura · St. George · $$$$</li>
-          <li>George's Corner · St. George · $$$</li>
-          <li>Pig's Ear American Bistro · Hurricane · $$$</li>
-          <li>Lonny's BBQ · Hurricane · $$</li>
-        </ul>
-        <p class="rate-line">Championship ~$240/round · Mon–Wed 3 nights</p>
-      </div>
-
-      <!-- COL 3: BLACK DESERT -->
-      <div class="note-card">
-        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--ink-light);text-transform:uppercase;margin-bottom:6px;">Thu Apr 15 · 1 Night · ✓ Booked · Checkout Fri 11 AM</div>
-        <h3 style="font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;color:var(--ink);">✅ 2 Queen Studio @ Black Desert</h3>
-        <p style="margin-top:4px;font-size:11px;color:var(--ink-light);">Ground floor · near course · check-in 4 PM · Stay 'n Play Coordinator: Dallis · (844) 854-8186</p>
-        <p style="margin-top:8px;"><strong style="color:var(--sand);">Black Desert Resort</strong></p>
-        <ul style="margin-top:4px;">
-          <li>Thu 9:00 AM tee · confirmed</li>
-          <li>Thu replay · book same-day at pro shop on arrival</li>
-          <li>Fri 12:12 PM tee · confirmed</li>
-          <li>Dinner Thu: Salt Steakhouse · 8:00 PM</li>
-        </ul>
-        <p style="margin-top:8px;">Complimentary breakfast/lunch at Oasis or Club 73 within 2 hrs of golf (both days). Shower facilities near pro shop — use Fri after final round before airport drive.</p>
-        <p class="rate-line">First round $325 · Replay $200</p>
-      </div>
-
+      </section>
     </div>
-  </div>
-
-  <div class="footer">APRIL 2027 GOLF TRIP · WORKING PLANNING DOCUMENT · DAVID & GROUP</div>
-
-</div>
+  </main>
 </body>
 </html>
