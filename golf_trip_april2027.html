@@ -335,6 +335,8 @@
     letter-spacing: 1.5px;
     text-align: center;
   }
+  .trip-plan-pair { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px; }
+  @media (max-width:600px) { .trip-plan-pair { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -373,7 +375,8 @@
     <div class="section-label">Daily Itinerary</div>
 
     <!-- GROUP NOTES -->
-    <div style="background:rgba(255,255,255,0.6);border-radius:8px;padding:14px 18px;margin-bottom:14px;font-size:12px;color:var(--ink-mid);line-height:1.7;">
+    <div class="trip-plan-pair">
+    <div style="background:rgba(255,255,255,0.6);border-radius:8px;padding:14px 18px;margin-bottom:0;font-size:12px;color:var(--ink-mid);line-height:1.7;">
       <strong style="color:var(--ink);font-size:13px;">Tee Time Plan:</strong>
       <ul style="margin-top:6px;padding-left:16px;">
         <li>18 on Sat / Sun (Paiute)</li>
@@ -383,6 +386,15 @@
         <li>36 on Thu (Black Desert)</li>
         <li>18 on Fri (Copper Rock, hopefully)</li>
       </ul>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.6);border-radius:8px;padding:14px 18px;font-size:12px;color:var(--ink-mid);line-height:1.7;">
+      <strong style="color:var(--ink);font-size:13px;">Sample Southwest Flights</strong>
+      <div style="margin-top:6px;"><strong>Sat Apr 10 · WN1806</strong><br>SJC 8:20 AM → LAS 9:50 AM · Nonstop</div>
+      <div style="margin-top:6px;"><strong>Fri Apr 16 · WN2363</strong><br>LAS 6:40 PM → SJC 8:10 PM · Nonstop</div>
+      <div style="margin-top:6px;color:var(--sand);font-weight:600;">$472.80 per person round trip · Choice · taxes included</div>
+      <div style="color:var(--flag-red);">Sample itinerary only · not booked. Return assumes an earlier Friday golf round, not the 12:12 PM Black Desert fallback.</div>
+    </div>
     </div>
 
     <div class="day-grid">
